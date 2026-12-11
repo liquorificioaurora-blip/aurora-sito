@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora – Liquori &amp; Distillati Artigianali</title>
+<meta name="description" content="Amari e liquori artigianali di Segni (Roma): Genziana, Lepino, Marrone Segnino, Carciofo di Sezze, Ratafia, Alloro e Oliva Itrana. Premiati a Lione e Francoforte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#f6f0e2;--carta:#fbf8f0;--inchiostro:#2b2118;--bronzo:#9c7a3c;--oro:#c29a4b;--nero:#1b1a19;--linea:#d9cdb2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--inchiostro);font:400 19px/1.55 "Cormorant Garamond",Georgia,serif}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--bronzo);outline-offset:3px}
+.display{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+header{position:sticky;top:0;z-index:20;background:var(--nero);color:var(--crema);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 5vw}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.logo b{font:400 26px "Cormorant Garamond",serif;letter-spacing:.14em}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-size:18px}
+nav a:hover{color:var(--oro)}
+.carrello-btn{background:var(--oro);color:var(--nero);border:0;border-radius:2px;padding:8px 16px;font:600 17px "Cormorant Garamond",serif;cursor:pointer}
+.hero{background:var(--nero);color:var(--crema);padding:9vh 5vw 8vh;position:relative;overflow:hidden}
+.hero .arch{position:absolute;right:-60px;bottom:-60px;width:min(60vw,520px);opacity:.9}
+.hero h1{font-size:clamp(54px,11vw,140px);line-height:.92;margin:0 0 18px;max-width:9em}
+.hero p{max-width:34em;font-size:22px;margin:0 0 28px;color:#e6dcc4}
+.btn{display:inline-block;background:var(--oro);color:var(--nero);border:0;padding:13px 26px;font:600 18px "Cormorant Garamond",serif;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn:hover{background:#d3ab5b}
+.avviso{background:var(--oro);color:var(--nero);text-align:center;padding:9px 5vw;font-weight:600}
+section{padding:8vh 5vw}
+h2{font-size:clamp(36px,6vw,64px);margin:0 0 6px;line-height:1}
+.sottotitolo{margin:0 0 34px;color:#5c4d3a;font-style:italic}
+.griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.card{background:var(--carta);border:1px solid var(--linea);display:flex;flex-direction:column}
+.card .foto{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:#ddd}
+.card .foto img{height:100%;width:100%;object-fit:contain}
+.card .corpo{padding:16px 18px 20px;border-top:5px solid var(--c);display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:34px;margin:0;color:var(--c);line-height:1}
+.card .tipo{font-size:15px;color:#6a5a45;font-style:italic;margin:0}
+.card .desc{margin:0;font-size:17px;line-height:1.4;flex:1}
+.riga{display:flex;gap:10px;align-items:center;margin-top:6px}
+select{font:500 17px "Cormorant Garamond",serif;padding:8px;border:1px solid var(--bronzo);background:#fff;color:var(--inchiostro);flex:1;min-width:0}
+.prezzo{font:400 30px "Bebas Neue",sans-serif;min-width:78px;text-align:right}
+.aggiungi{background:var(--nero);color:var(--crema);border:0;padding:11px;font:600 17px "Cormorant Garamond",serif;cursor:pointer;margin-top:4px}
+.aggiungi:hover{background:var(--c)}
+.premi{background:var(--nero);color:var(--crema)}
+.premi .sottotitolo{color:#cdbf9f}
+.premi-griglia{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;align-items:stretch}
+.premio{border:1px solid #5b4a2c;padding:22px;display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.premio:hover{border-color:var(--oro)}
+.premio .medaglia{font:400 54px "Bebas Neue",sans-serif;color:var(--oro);line-height:1}
+.premio.arg .medaglia{color:#c8ccd0}
+.premio small{color:#cdbf9f;font-size:16px}
+.premio-wla{display:flex;align-items:center;justify-content:center;background:#fff}
+.premio-wla img{max-height:210px;width:auto}
+.storia{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.storia p{max-width:34em}
+.arch-box{background:var(--carta);border:1px solid var(--linea);padding:30px}
+footer{background:var(--nero);color:#cdbf9f;padding:34px 5vw;font-size:17px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
+footer b{color:var(--crema)}
+/* carrello */
+dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(480px,100vw);background:var(--carta);color:var(--inchiostro)}
+dialog::backdrop{background:rgba(27,26,25,.6)}
+.dl{padding:22px 24px 40px}
+.dl h2{font-size:42px}
+.chiudi{float:right;background:none;border:0;font-size:32px;cursor:pointer;line-height:1}
+.voce{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.voce .qta{display:flex;gap:8px;align-items:center}
+.voce .qta button{width:28px;height:28px;border:1px solid var(--bronzo);background:#fff;cursor:pointer;font-size:18px;line-height:1}
+.tot{display:flex;justify-content:space-between;padding:4px 0}
+.tot.grande{font:400 32px "Bebas Neue",sans-serif;border-top:2px solid var(--inchiostro);margin-top:8px;padding-top:8px}
+.coupon{display:flex;gap:8px;margin:16px 0 4px}
+input,textarea{font:400 18px "Cormorant Garamond",serif;padding:10px;border:1px solid var(--bronzo);background:#fff;width:100%;color:var(--inchiostro)}
+label{display:block;margin:10px 0 3px;font-weight:600;font-size:16px}
+.msg{font-size:16px;margin:4px 0;min-height:1.2em}
+.ok{color:#2e6b34}.err{color:#a3262a}
+fieldset{border:1px solid var(--linea);margin:14px 0;padding:8px 14px}
+fieldset label{font-weight:500;display:flex;gap:8px;align-items:flex-start;font-size:18px}
+fieldset input{width:auto;margin-top:6px}
+.nota{font-size:16px;background:#f1e8d1;padding:10px 12px;margin:8px 0}
+.hp{position:absolute;left:-9999px}
+@media(max-width:760px){.storia{grid-template-columns:1fr}nav a.nl{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="arco" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="4"><path d="M0 100A100 100 0 0 1 100 0"/><path d="M0 100A80 80 0 0 1 80 20" transform="translate(0 0)"/><path d="M0 100A60 60 0 0 1 60 40"/><path d="M0 100A40 40 0 0 1 40 60"/><path d="M0 100A20 20 0 0 1 20 80"/></g></symbol>
+  <symbol id="tenda" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 4 4 36M20 4l16 32M11 22h18M20 4v32"/></g></symbol>
+ </defs>
+</svg>
+
+<div class="avviso">Primo acquisto: <b>20% di sconto</b> con il codice <b>AURORA20</b> fino al 31 dicembre 2026 · Spedizione gratuita sopra 100 €</div>
+
+<header>
+ <a class="logo" href="#top" aria-label="Aurora"><svg><use href="#tenda"/></svg><b>AURORA</b></a>
+ <nav>
+  <a class="nl" href="#prodotti">Prodotti</a>
+  <a class="nl" href="#premi">Premi</a>
+  <a class="nl" href="#storia">Chi siamo</a>
+  <button class="carrello-btn" id="apriCarrello" type="button">Carrello (<span id="nCarrello">0</span>)</button>
+ </nav>
+</header>
+
+<main id="top">
+<div class="hero">
+ <svg class="arch" style="color:#9c7a3c" viewBox="0 0 100 100" aria-hidden="true"><use href="#arco"/></svg>
+ <p style="letter-spacing:.2em;margin:0 0 10px;color:var(--oro)">Liquori &amp; Distillati Artigianali</p>
+ <h1 class="display">Amari e distillati in Segni</h1>
+ <p>Erbe, radici e frutti del territorio lepino, lavorati a mano a Segni (Roma). Dal Marrone Segnino al Carciofo di Sezze: sette sapori, tre medaglie internazionali.</p>
+ <a class="btn" href="#prodotti">Scopri i prodotti</a>
+</div>
+
+<section id="prodotti">
+ <h2 class="display">I nostri prodotti</h2>
+ <p class="sottotitolo">Prezzi IVA inclusa. Tutti i prodotti sono ottenuti con metodi artigianali e materie prime selezionate.</p>
+ <div class="griglia" id="griglia"></div>
+</section>
+
+<section class="premi" id="premi">
+ <h2 class="display">Premiati nel mondo</h2>
+ <p class="sottotitolo">Riconoscimenti internazionali ottenuti da Aurora. Apri il diploma per vedere i punteggi.</p>
+ <div class="premi-griglia">
+  <div class="premio premio-wla"><img src="world-gold.jpg" alt="World Liqueur Awards 2026 Gold" loading="lazy"></div>
+  <a class="premio" href="lione-2022-oro.pdf" target="_blank" rel="noopener"><span class="medaglia">Oro 2022</span><b>Concours International de Lyon</b><small>90/100 · Trofeo miglior liquore o distillato italiano del concorso</small></a>
+  <a class="premio arg" href="lione-2023-argento.pdf" target="_blank" rel="noopener"><span class="medaglia">Argento 2023</span><b>Concours International de Lyon</b><small>83/100 · Aurora Liquori &amp; Distillati</small></a>
+  <a class="premio" href="francoforte-2024-oro.pdf" target="_blank" rel="noopener"><span class="medaglia">Oro 2024</span><b>Frankfurt International Trophy</b><small>86/100 · Amaro al Marrone Segnino</small></a>
+ </div>
+</section>
+
+<section id="storia">
+ <div class="storia">
+  <div>
+   <h2 class="display">Chi siamo</h2>
+   <p>Aurora è un liquorificio artigianale di Segni, nei Monti Lepini. Lavoriamo erbe, radici, foglie e frutti del territorio con ricette tradizionali, in piccoli lotti.</p>
+   <p>Ogni etichetta porta il disegno degli archi: le linee delle colline lepine che si ripetono, una per ogni sapore.</p>
+  </div>
+  <div class="arch-box"><svg style="color:#9c7a3c;width:100%;height:auto;max-height:260px" viewBox="0 0 100 100" aria-hidden="true"><use href="#arco"/></svg></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div><b>Aurora Srl</b><br>Liquori &amp; Distillati Artigianali<br>Segni (Roma)</div>
+ <div><b>Contatti</b><br><a href="mailto:liquorificioaurora@gmail.com">liquorificioaurora@gmail.com</a></div>
+ <div><b>Spedizioni</b><br>7 € sotto i 100 €<br>Gratuite sopra i 100 €</div>
+ <div style="flex-basis:100%;font-size:15px">L'abuso di alcol è dannoso per la salute. Vendita vietata ai minori di 18 anni.</div>
+</footer>
+
+<dialog id="carrello" aria-label="Carrello">
+ <div class="dl">
+  <button class="chiudi" id="chiudiCarrello" type="button" aria-label="Chiudi">&times;</button>
+  <h2 class="display">Il tuo carrello</h2>
+  <div id="voci"></div>
+  <p id="vuoto" class="nota">Il carrello è vuoto. Scegli un prodotto dalla lista.</p>
+  <div id="riepilogo" hidden>
+   <div class="coupon"><input id="codice" placeholder="Codice sconto" aria-label="Codice sconto" autocomplete="off"><button class="btn" id="applica" type="button">Applica</button></div>
+   <div class="msg" id="msgCoupon" role="status"></div>
+   <div class="tot"><span>Subtotale</span><span id="tSub"></span></div>
+   <div class="tot"><span>Sconto</span><span id="tSco"></span></div>
+   <div class="tot"><span>Spedizione</span><span id="tSpe"></span></div>
+   <div class="tot grande"><span>Totale</span><span id="tTot"></span></div>
+
+   <form name="ordine" method="POST" action="/grazie" data-netlify="true" netlify-honeypot="bot-field" id="form">
+    <input type="hidden" name="form-name" value="ordine">
+    <p class="hp"><label>Non compilare <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <input type="hidden" name="riepilogo" id="fRiepilogo">
+    <input type="hidden" name="totale" id="fTotale">
+    <input type="hidden" name="coupon_usato" id="fCoupon">
+    <h3 class="display" style="font-size:30px;margin:22px 0 0">I tuoi dati</h3>
+    <label for="nome">Nome e cognome</label><input id="nome" name="nome" required autocomplete="name">
+    <label for="cf">Codice Fiscale</label><input id="cf" name="codice_fiscale" required maxlength="16" minlength="16" pattern="[A-Za-z]{6}[0-9LMNPQRSTUVlmnpqrstuv]{2}[A-Za-z][0-9LMNPQRSTUVlmnpqrstuv]{2}[A-Za-z][0-9LMNPQRSTUVlmnpqrstuv]{3}[A-Za-z]" title="16 caratteri, es. RSSMRA80A01H501U" style="text-transform:uppercase" autocomplete="off">
+    <label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email">
+    <label for="tel">Telefono</label><input id="tel" name="telefono" type="tel" required autocomplete="tel">
+    <label for="ind">Indirizzo di spedizione</label><input id="ind" name="indirizzo" required autocomplete="street-address">
+    <div style="display:grid;grid-template-columns:90px 1fr 70px;gap:8px">
+     <div><label for="cap">CAP</label><input id="cap" name="cap" required pattern="[0-9]{5}" inputmode="numeric" autocomplete="postal-code"></div>
+     <div><label for="citta">Città</label><input id="citta" name="citta" required autocomplete="address-level2"></div>
+     <div><label for="prov">Prov.</label><input id="prov" name="provincia" required maxlength="2" style="text-transform:uppercase" autocomplete="address-level1"></div>
+    </div>
+    <label for="note">Note per la consegna (facoltativo)</label><textarea id="note" name="note" rows="2"></textarea>
+    <fieldset>
+     <legend>Pagamento</legend>
+     <label><input type="radio" name="pagamento" value="Carta online" checked> Carta di credito / debito (online)</label>
+     <label><input type="radio" name="pagamento" value="Bonifico"> Bonifico bancario</label>
+    </fieldset>
+    <div class="nota" id="notaBonifico" hidden>Dopo l'invio dell'ordine riceverai i dati per il bonifico, intestato a <b>Aurora Srl</b>. L'ordine viene spedito all'accredito.</div>
+    <label style="display:flex;gap:8px;font-weight:500"><input type="checkbox" required style="width:auto;margin-top:6px"> Dichiaro di avere almeno 18 anni.</label>
+    <button class="btn" style="width:100%;margin-top:14px" type="submit" id="invia">Conferma ordine</button>
+    <div class="msg err" id="msgOrdine" role="alert"></div>
+   </form>
+  </div>
+ </div>
+</dialog>
+
+<script>
+/* ===== CONFIGURAZIONE ===== */
+// Il pagamento con carta passa da /.netlify/functions/checkout (chiave Stripe in STRIPE_SECRET_KEY su Netlify).
+const COUPON = {codice:"AURORA20", percento:20, scadenza:"2026-12-31"};
+const SPEDIZIONE = {costo:7, gratisSopra:100};
+
+/* ===== CATALOGO ===== */
+const PRODOTTI = [
+ {id:"genziana", nome:"Genziana Aurora", tipo:"Amaro", img:"genziana.jpg", c:"#2f5da8", sf:"#ffffff", desc:"Infuso tradizionale di radice di genziana.", f:[["20 cl",9],["50 cl",15],["100 cl",20]]},
+ {id:"lepino", nome:"Amaro Lepino", tipo:"Amaro", img:"lepino.jpg", c:"#17909a", sf:"#8a8a88", desc:"Erbe e radici tipiche dei Monti Lepini.", f:[["20 cl",9],["50 cl",18],["100 cl",23]]},
+ {id:"marrone", nome:"Amaro al Marrone Segnino", tipo:"Elisir · Oro Francoforte 2024", img:"marrone.jpg", c:"#8a5a22", sf:"#f3f3f1", desc:"Ricetta speciale a base di castagne ed erbe fini.", f:[["Bottiglia",23]]},
+ {id:"carciofo", nome:"Amaro al Carciofo di Sezze", tipo:"Amaro", img:"carciofo.jpg", c:"#a8812f", sf:"#cbc7c1", desc:"Liquore digestivo alle erbe amare dell'orto.", f:[["20 cl",9],["50 cl",18]]},
+ {id:"ratafia", nome:"Ratafia Tradizionale", tipo:"Liquore dolce", img:"ratafia.jpg", c:"#a3262a", sf:"#d2d2d2", desc:"Liquore dolce tradizionale alle ciliegie e amarene.", f:[["20 cl",9],["50 cl",18]]},
+ {id:"alloro", nome:"Liquore all'Alloro", tipo:"Amaro", img:"alloro.jpg", c:"#2f8a3a", sf:"#b9b9bb", desc:"Infuso di foglie fresche d'alloro dal gusto aromatico.", f:[["20 cl",9],["50 cl",18]]},
+ {id:"oliva", nome:"Liquore alle Olive Itrana", tipo:"Amaro", img:"oliva.jpg", c:"#8e3b5a", sf:"#8c8c8c", desc:"Specialità unica da infusione di olive locali.", f:[["20 cl",9],["50 cl",18]]}
+];
+
+const eur = n => n.toLocaleString("it-IT",{style:"currency",currency:"EUR"});
+const $ = id => document.getElementById(id);
+let carrello = [], couponAttivo = false;
+try{ carrello = JSON.parse(localStorage.getItem("aurora_carrello")||"[]"); }catch(e){}
+
+/* ===== VETRINA ===== */
+$("griglia").innerHTML = PRODOTTI.map(p=>`
+ <article class="card" style="--c:${p.c}">
+  <div class="foto" style="background:${p.sf}"><img src="${p.img}" alt="Bottiglia ${p.nome}" loading="lazy"></div>
+  <div class="corpo">
+   <h3 class="display">${p.nome}</h3>
+   <p class="tipo">${p.tipo}</p>
+   <p class="desc">${p.desc}</p>
+   <div class="riga">
+    ${p.f.length>1?`<select id="s-${p.id}" aria-label="Formato ${p.nome}">${p.f.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join("")}</select>`:`<span style="flex:1">${p.f[0][0]}</span>`}
+    <span class="prezzo" id="p-${p.id}">${eur(p.f[0][1])}</span>
+   </div>
+   <button class="aggiungi" type="button" data-id="${p.id}">Aggiungi al carrello</button>
+  </div>
+ </article>`).join("");
+
+PRODOTTI.forEach(p=>{
+ const s=$("s-"+p.id);
+ if(s) s.addEventListener("change",()=>{ $("p-"+p.id).textContent = eur(p.f[s.value][1]); });
+});
+$("griglia").addEventListener("click",e=>{
+ const b=e.target.closest(".aggiungi"); if(!b) return;
+ const p=PRODOTTI.find(x=>x.id===b.dataset.id), s=$("s-"+p.id), i=s?+s.value:0;
+ aggiungi(p.id+"|"+i);
+ b.textContent="Aggiunto ✓"; setTimeout(()=>b.textContent="Aggiungi al carrello",1200);
+});
+
+/* ===== CARRELLO ===== */
+function righe(){ return carrello.map(r=>{const [id,i]=r.k.split("|");const p=PRODOTTI.find(x=>x.id===id);return {k:r.k,q:r.q,nome:p.nome,fmt:p.f[i][0],prezzo:p.f[i][1]};}); }
+function aggiungi(k){ const r=carrello.find(x=>x.k===k); r?r.q++:carrello.push({k,q:1}); salva(); disegna(); }
+function salva(){ try{localStorage.setItem("aurora_carrello",JSON.stringify(carrello));}catch(e){} }
+function scadutoCoupon(){ return new Date() > new Date(COUPON.scadenza+"T23:59:59"); }
+function totali(){
+ const sub=righe().reduce((a,r)=>a+r.prezzo*r.q,0);
+ const sco=couponAttivo?Math.round(sub*COUPON.percento)/100:0;
+ const netto=sub-sco;
+ const spe=sub===0?0:(netto>=SPEDIZIONE.gratisSopra?0:SPEDIZIONE.costo);
+ return {sub,sco,spe,tot:netto+spe};
+}
+function disegna(){
+ const R=righe(), n=R.reduce((a,r)=>a+r.q,0);
+ $("nCarrello").textContent=n;
+ $("vuoto").hidden=n>0; $("riepilogo").hidden=n===0;
+ $("voci").innerHTML=R.map(r=>`<div class="voce"><b>${r.nome}</b><span>${eur(r.prezzo*r.q)}</span><span class="qta">${r.fmt} · <button type="button" data-k="${r.k}" data-d="-1" aria-label="Diminuisci">−</button>${r.q}<button type="button" data-k="${r.k}" data-d="1" aria-label="Aumenta">+</button></span><span></span></div>`).join("");
+ const t=totali();
+ $("tSub").textContent=eur(t.sub); $("tSco").textContent=t.sco?"− "+eur(t.sco):"—";
+ $("tSpe").textContent=t.spe?eur(t.spe):"Gratuita"; $("tTot").textContent=eur(t.tot);
+}
+$("voci").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-k]"); if(!b) return;
+ const r=carrello.find(x=>x.k===b.dataset.k); r.q+=+b.dataset.d;
+ if(r.q<=0) carrello=carrello.filter(x=>x!==r);
+ salva(); disegna();
+});
+$("apriCarrello").onclick=()=>{disegna();$("carrello").showModal();};
+$("chiudiCarrello").onclick=()=>$("carrello").close();
+$("carrello").addEventListener("click",e=>{ if(e.target===$("carrello")) $("carrello").close(); });
+
+$("applica").onclick=()=>{
+ const c=$("codice").value.trim().toUpperCase(), m=$("msgCoupon");
+ if(c!==COUPON.codice){couponAttivo=false;m.className="msg err";m.textContent="Codice non valido.";}
+ else if(scadutoCoupon()){couponAttivo=false;m.className="msg err";m.textContent="Questo codice è scaduto il 31 dicembre 2026.";}
+ else{couponAttivo=true;m.className="msg ok";m.textContent="Sconto del 20% applicato (valido sul primo acquisto).";}
+ disegna();
+};
+document.querySelectorAll('input[name="pagamento"]').forEach(r=>r.addEventListener("change",()=>{
+ $("notaBonifico").hidden = document.querySelector('input[name="pagamento"]:checked').value!=="Bonifico";
+}));
+
+/* ===== INVIO ORDINE (Netlify Forms → email) ===== */
+$("form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const R=righe(); if(!R.length) return;
+ const t=totali(), f=e.target, btn=$("invia"), msg=$("msgOrdine");
+ $("cf").value=$("cf").value.toUpperCase(); $("prov").value=$("prov").value.toUpperCase();
+ $("fRiepilogo").value=R.map(r=>`${r.q} x ${r.nome} ${r.fmt} - ${eur(r.prezzo)}`).join("\n")+`\nSubtotale: ${eur(t.sub)}\nSconto: ${eur(t.sco)}\nSpedizione: ${eur(t.spe)}`;
+ $("fTotale").value=eur(t.tot);
+ $("fCoupon").value=couponAttivo?COUPON.codice:"";
+ btn.disabled=true; btn.textContent="Invio in corso…"; msg.textContent="";
+ try{
+  const dati={items:carrello.map(x=>({k:x.k,q:x.q})),coupon:couponAttivo?COUPON.codice:"",email:$("email").value,nome:$("nome").value,codice_fiscale:$("cf").value};
+  const body=new URLSearchParams(new FormData(f)).toString();
+  const res=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body});
+  if(!res.ok) throw new Error(res.status);
+  const carta=document.querySelector('input[name="pagamento"]:checked').value==="Carta online";
+  carrello=[]; salva(); couponAttivo=false;
+  if(carta){
+   try{
+    const r=await fetch("/.netlify/functions/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(dati)});
+    const j=await r.json();
+    if(j.url){ location.href=j.url; return; }
+   }catch(_){}
+  }
+  $("riepilogo").hidden=true;
+  $("voci").innerHTML=`<div class="nota"><b>Ordine ricevuto, grazie!</b><br>${carta?"Non siamo riusciti ad aprire il pagamento online: ti contatteremo via email per completare il pagamento con carta.":"Ti scriveremo via email con i dati per il bonifico intestato ad Aurora Srl."}<br>Totale ordine: <b>${$("fTotale").value}</b></div>`;
+  $("nCarrello").textContent="0";
+ }catch(err){
+  msg.textContent="Invio non riuscito. Riprova tra un momento o scrivi a liquorificioaurora@gmail.com.";
+  btn.disabled=false; btn.textContent="Conferma ordine";
+ }
+});
+disegna();
+const esito=new URLSearchParams(location.search).get("pagamento");
+if(esito){
+ const b=document.createElement("div"); b.className="avviso"; b.setAttribute("role","status");
+ b.textContent=esito==="ok"?"Pagamento ricevuto: grazie per il tuo ordine! Riceverai una conferma via email.":"Pagamento annullato. Il tuo ordine è stato registrato: scrivici a liquorificioaurora@gmail.com per completarlo.";
+ document.body.prepend(b); history.replaceState(null,"",location.pathname);
+}
+</script>
+</body>
+</html>
