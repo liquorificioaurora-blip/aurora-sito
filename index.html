@@ -93,14 +93,13 @@ fieldset input{width:auto;margin-top:6px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
   <symbol id="arco" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="4"><path d="M0 100A100 100 0 0 1 100 0"/><path d="M0 100A80 80 0 0 1 80 20" transform="translate(0 0)"/><path d="M0 100A60 60 0 0 1 60 40"/><path d="M0 100A40 40 0 0 1 40 60"/><path d="M0 100A20 20 0 0 1 20 80"/></g></symbol>
-  <symbol id="tenda" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 4 4 36M20 4l16 32M11 22h18M20 4v32"/></g></symbol>
  </defs>
 </svg>
 
-<div class="avviso">Primo acquisto: <b>20% di sconto</b> con il codice <b>AURORA20</b> fino al 31 dicembre 2026 · Spedizione gratuita sopra 100 €</div>
+<div class="avviso" id="promo">Primo acquisto: <b>20% di sconto</b> con il codice <b>AURORA20</b> fino al 31 dicembre 2026 · Spedizione gratuita sopra 100 €</div>
 
 <header>
- <a class="logo" href="#top" aria-label="Aurora"><svg><use href="#tenda"/></svg><b>AURORA</b></a>
+ <a class="logo" href="#top" aria-label="Aurora"><b>AURORA</b></a>
  <nav>
   <a class="nl" href="#prodotti">Prodotti</a>
   <a class="nl" href="#premi">Premi</a>
@@ -324,6 +323,11 @@ $("form").addEventListener("submit",async e=>{
  }
 });
 disegna();
+if(scadutoCoupon()){
+ $("promo").textContent="Spedizione gratuita sopra 100 €";
+ document.querySelector(".coupon").style.display="none";
+ $("msgCoupon").style.display="none";
+}
 const esito=new URLSearchParams(location.search).get("pagamento");
 if(esito){
  const b=document.createElement("div"); b.className="avviso"; b.setAttribute("role","status");
